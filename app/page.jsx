@@ -67,10 +67,11 @@ function Navigation() {
         <a href="#locations" onClick={close}>World</a>
         <a href="#community" onClick={close}>People</a>
         <button type="button" className="mk-nav-ai" onClick={()=>window.dispatchEvent(new Event('mokra:open-ai'))}>✳ Mokra AI</button>
+        <Link href="/developer">Developer</Link>
         <Link className="mk-nav-get" href="/account">Account <ArrowUpRight size={12}/></Link>
       </nav>
       <button className="mk-mobile-menu" onClick={() => setMenu(v => !v)} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu}>{menu ? <X size={21}/> : <Menu size={21}/>}</button>
-      {menu && <nav className="mk-mobile-links" aria-label="Mobile navigation">{[['Move','#movement'],['Base','#base'],['Threats','#threats'],['World','#locations'],['People','#community'],['Mokra AI','#ai']].map(([label,href])=><a key={href} href={href} onClick={close}>{label}</a>)}<Link href="/account" onClick={close}>Player account <ArrowUpRight size={15}/></Link></nav>}
+      {menu && <nav className="mk-mobile-links" aria-label="Mobile navigation">{[['Move','#movement'],['Base','#base'],['Threats','#threats'],['World','#locations'],['People','#community'],['Mokra AI','#ai']].map(([label,href])=><a key={href} href={href} onClick={close}>{label}</a>)}<Link href="/developer" onClick={close}>Developer</Link><Link href="/account" onClick={close}>Player account <ArrowUpRight size={15}/></Link></nav>}
     </header>
   </>;
 }
@@ -167,6 +168,6 @@ export default function Home() {
 
     <section className="mk-end"><div className="mk-end-aura"/><div className="mk-content"><Reveal><Kicker>09 / UNTIL NEXT TIME</Kicker><h2>See you<br/><em>down there.</em></h2><p>Mokra is only getting started. Make a profile now and be ready when the doors open.</p><Link className="mk-blue-button" href="/account">Go to your profile <ArrowUpRight size={16}/></Link><div className="mk-end-down"><ArrowDown size={15}/> SCROLL TO LEARN MORE</div></Reveal></div></section>
 
-    <footer className="mk-footer"><div className="mk-content mk-footer-columns"><div><span className="mk-footer-logo">MOKRA<span>✳</span></span><p>A multiplayer VR adventure in development.<br/>Original art, creatures and ideas.</p></div><div><strong>EXPLORE</strong><a href="#movement">Movement</a><a href="#base">The base</a><a href="#threats">Creatures</a><a href="#locations">Locations</a></div><div><strong>ACCOUNT</strong><Link href="/account">Player portal</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div><div><strong>STATUS</strong><span>In development</span><span>Original concept</span><span>More to come</span></div></div><div className="mk-content mk-footer-bottom"><span>© {new Date().getFullYear()} MOKRA. ALL RIGHTS RESERVED.</span><span>UNOFFICIAL INDIE VR PROJECT · NOT AFFILIATED WITH GILLA</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+    <footer className="mk-footer"><div className="mk-content mk-footer-columns"><div><span className="mk-footer-logo">MOKRA<span>✳</span></span><p>A multiplayer VR adventure in development.<br/>Original art, creatures and ideas.</p></div><div><strong>EXPLORE</strong><a href="#movement">Movement</a><a href="#base">The base</a><a href="#threats">Creatures</a><a href="#locations">Locations</a></div><div><strong>ACCOUNT</strong><Link href="/account">Player portal</Link><Link href="/developer">Developer</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div><div><strong>STATUS</strong><span>In development</span><span>Original concept</span><span>More to come</span></div></div><div className="mk-content mk-footer-bottom"><span>© {new Date().getFullYear()} MOKRA. ALL RIGHTS RESERVED.</span><span>UNOFFICIAL INDIE VR PROJECT · NOT AFFILIATED WITH GILLA</span><a href="#top">BACK TO TOP ↑</a></div></footer>
   </main>;
 }
