@@ -114,6 +114,7 @@ export default function Home() {
           <div className="mk-hero-cta">
             <Link className="mk-blue-button" href="/account">Create your profile <ArrowUpRight size={17}/></Link>
             <button type="button" className="mk-hero-ask-button" onClick={()=>window.dispatchEvent(new Event('mokra:open-ai'))}>Ask Mokra AI <Sparkles size={17}/></button>
+            <a className="mk-start-link" href="#start">First time here? <ArrowDown size={15} aria-hidden="true"/></a>
           </div>
           <div className="mk-hero-pills"><span>✳ REAL 3D MONKI</span><span>◈ STIPPLE ART</span><span>◉ VR ACCOUNT LINKING</span></div>
         </div>
@@ -126,6 +127,19 @@ export default function Home() {
         </div>
       </div>
       <div className="mk-hero-bottom"><span>YOUR WORLD STARTS HERE</span><span>ARMS FIRST. ADVENTURE NEXT.</span><a href="#movement" aria-label="Explore Mokra"><ArrowDown size={19}/></a></div>
+    </section>
+
+    <section className="mk-quickstart mk-section" id="start" aria-labelledby="mk-start-title">
+      <div className="mk-content">
+        <Kicker>QUICK START</Kicker>
+        <h2 id="mk-start-title">Make Mokra yours.</h2>
+        <p>Mokra is still in development. You can explore the preview and set up your profile now; a public release date hasn&apos;t been announced.</p>
+        <ol>
+          <li><strong>01 · Try the Monki preview</strong><p>Change the fur color and particle effect right here, without an account.</p><a href="#player">Customize the preview <ArrowRight size={16} aria-hidden="true"/></a></li>
+          <li><strong>02 · Create your player profile</strong><p>Use the player portal to sign up and save your appearance to your account.</p><Link href="/account">Open player portal <ArrowUpRight size={16} aria-hidden="true"/></Link></li>
+          <li><strong>03 · Link your headset when you can play</strong><p>Get a temporary code inside Mokra and enter it in your signed-in player portal.</p><a href="#faq">Read the linking FAQ <ArrowRight size={16} aria-hidden="true"/></a></li>
+        </ol>
+      </div>
     </section>
 
     <section className="mk-movement" id="movement">
@@ -178,7 +192,7 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="mk-faq mk-section"><div className="mk-content mk-faq-layout"><Reveal><Kicker>08 / THE BASICS</Kicker><h2>Before you<br/>head down.</h2></Reveal><div className="mk-faq-list">{faqs.map(([q,a],i)=><div className="mk-faq-item" key={q}><button onClick={()=>setOpenFaq(openFaq===i?-1:i)} aria-expanded={openFaq===i}><span>{String(i+1).padStart(2,'0')}</span>{q}<ChevronDown size={17} className={openFaq===i?'open':''}/></button>{openFaq===i&&<p>{a}</p>}</div>)}</div></div></section>
+    <section className="mk-faq mk-section" id="faq"><div className="mk-content mk-faq-layout"><Reveal><Kicker>08 / THE BASICS</Kicker><h2>Before you<br/>head down.</h2></Reveal><div className="mk-faq-list">{faqs.map(([q,a],i)=><div className="mk-faq-item" key={q}><button onClick={()=>setOpenFaq(openFaq===i?-1:i)} aria-expanded={openFaq===i}><span>{String(i+1).padStart(2,'0')}</span>{q}<ChevronDown size={17} className={openFaq===i?'open':''}/></button>{openFaq===i&&<p>{a}</p>}</div>)}</div></div></section>
 
     <section className="mk-end"><div className="mk-end-aura"/><div className="mk-content"><Reveal><Kicker>09 / UNTIL NEXT TIME</Kicker><h2>See you<br/><em>down there.</em></h2><p>Mokra is only getting started. Make a profile now and be ready when the doors open.</p><Link className="mk-blue-button" href="/account">Go to your profile <ArrowUpRight size={16}/></Link><div className="mk-end-down"><ArrowDown size={15}/> SCROLL TO LEARN MORE</div></Reveal></div></section>
 
