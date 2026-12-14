@@ -39,15 +39,29 @@ function Reveal({ children, className = '', ...props }) {
     const node = ref.current;
     if (!node || typeof IntersectionObserver === 'undefined') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { node.classList.add('mk-visible'); return; }
+    node.classList.add('mk-reveal-pending');
     const observer = new IntersectionObserver(entries => { if (entries[0].isIntersecting) { node.classList.add('mk-visible'); observer.unobserve(node); } }, { threshold:.08 });
     observer.observe(node);
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); node.classList.remove('mk-reveal-pending'); };
   }, []);
   return <div ref={ref} className={`mk-reveal ${className}`} {...props}>{children}</div>;
 }
 
 function Navigation() {
   const [menu, setMenu] = useState(false);
+  const toggleRef = useRef(null);
+  const mobileLinksRef = useRef(null);
+  useEffect(() => {
+    if (!menu) return;
+    mobileLinksRef.current?.querySelector('a')?.focus();
+    const escape = event => {
+      if (event.key !== 'Escape') return;
+      setMenu(false);
+      toggleRef.current?.focus();
+    };
+    window.addEventListener('keydown', escape);
+    return () => window.removeEventListener('keydown', escape);
+  }, [menu]);
   const [scroll, setScroll] = useState(0);
   useEffect(() => {
     const onScroll = () => setScroll(window.scrollY / Math.max(1,document.documentElement.scrollHeight - window.innerHeight));
@@ -70,8 +84,8 @@ function Navigation() {
         <Link href="/developer">Developer</Link>
         <Link className="mk-nav-get" href="/account">Account <ArrowUpRight size={12}/></Link>
       </nav>
-      <button className="mk-mobile-menu" onClick={() => setMenu(v => !v)} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu}>{menu ? <X size={21}/> : <Menu size={21}/>}</button>
-      {menu && <nav className="mk-mobile-links" aria-label="Mobile navigation">{[['Move','#movement'],['Base','#base'],['Threats','#threats'],['World','#locations'],['People','#community'],['Mokra AI','#ai']].map(([label,href])=><a key={href} href={href} onClick={close}>{label}</a>)}<Link href="/developer" onClick={close}>Developer</Link><Link href="/account" onClick={close}>Player account <ArrowUpRight size={15}/></Link></nav>}
+      <button type="button" ref={toggleRef} className="mk-mobile-menu" aria-controls={menu ? "mk-mobile-nav" : undefined} onClick={() => setMenu(v => !v)} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu}>{menu ? <X size={21}/> : <Menu size={21}/>}</button>
+      {menu && <nav ref={mobileLinksRef} id="mk-mobile-nav" className="mk-mobile-links" aria-label="Mobile navigation">{[['Move','#movement'],['Base','#base'],['Threats','#threats'],['World','#locations'],['People','#community']].map(([label,href])=><a key={href} href={href} onClick={close}>{label}</a>)}<button type="button" onClick={() => { close(); window.dispatchEvent(new Event('mokra:open-ai')); }}>✳ Mokra AI</button><Link href="/developer" onClick={close}>Developer</Link><Link href="/account" onClick={close}>Player account <ArrowUpRight size={15}/></Link></nav>}
     </header>
   </>;
 }
