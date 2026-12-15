@@ -3,17 +3,13 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Download, UploadCloud, ShieldCheck, Package, Users, RefreshCw } from 'lucide-react';
 import s from './portal.module.css';
+import { callDeveloper } from '../../lib/developer-client.mjs';
 
 const max = 1000000000;
 const size = n => Number(n) >= 1000000000 ? (Number(n)/1000000000).toFixed(2)+' GB' : (Number(n)/1000000).toFixed(1)+' MB';
 const date = v => new Date(v).toLocaleString();
 
-async function call(body) {
-  const r = await fetch('/api/developer',body ? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'} : {cache:'no-store'});
-  const d = await r.json();
-  if (!r.ok) throw new Error(d.error || 'Request failed');
-  return d;
-}
+const call = callDeveloper;
 
 function sendFile(ticket,file,progress) {
   return new Promise((resolve,reject)=>{
