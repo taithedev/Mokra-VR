@@ -1,6 +1,6 @@
 import { randomInt } from 'node:crypto';
 import { currentUser, digest, json, query, randomToken, rateLimit, verifyOrigin } from '@/lib/server';
-import { playFab, playerBans, playerInventory, verifiedPlayer } from '@/lib/playfab.mjs';
+import { optionalPlayFab, playerBans, playerInventory, verifiedPlayer } from '@/lib/playfab.mjs';
 import { validColor } from '@/lib/validators.mjs';
 
 export const runtime = 'nodejs';
@@ -14,7 +14,7 @@ async function gameProfile(id) {
     FROM mokra_playfab_links l JOIN mokra_accounts a ON a.id=l.account_id
     WHERE l.playfab_id=$1`, [id]);
   const [counts] = await query('SELECT count(*)::int AS count FROM mokra_room_entries WHERE playfab_id=$1', [id]);
-  const bans = await playFab('GetUserBans', { PlayFabId: id }).then(playerBans, () => null);
+  const bans = await optionalPlayFab('GetUserBans', { PlayFabId: id }, playerBans);
   return { playFabId: id, linked: Boolean(link), roomsJoined: counts.count,
     roomsAvailable: Boolean(process.env.MOKRA_PHOTON_APP_ID && process.env.MOKRA_PHOTON_WEBHOOK_SECRET),
     displayName: link?.display_name ?? null, furColor: link?.fur_color ?? null, bans, bansAvailable: bans !== null };
@@ -30,9 +30,9 @@ export async function GET() {
     const id = link.playfab_id;
     const [profile, inventory, stats] = await Promise.all([
       gameProfile(id),
-      playFab('GetUserInventory', { PlayFabId: id }).then(playerInventory, () => null),
-      playFab('GetPlayerStatistics', { PlayFabId: id }).then(data =>
-        (data.Statistics ?? []).map(entry => ({ name: entry.StatisticName, value: entry.Value })), () => null)
+      optionalPlayFab('GetUserInventory', { PlayFabId: id }, playerInventory),
+      optionalPlayFab('GetPlayerStatistics', { PlayFabId: id }, data =>
+        (data.Statistics ?? []).map(entry => ({ name: entry.StatisticName, value: entry.Value })))
     ]);
     return json({ ...profile, inventory, stats });
   } catch {
